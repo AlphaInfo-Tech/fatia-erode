@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FATIA Erode – Federation of All Trade & Industry Associations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:       #C8922A;
+    --gold-light: #E8B84B;
+    --deep:       #1A1006;
+    --maroon:     #7B1D1D;
+    --cream:      #FDF6EC;
+    --warm-white: #FFFBF5;
+    --text:       #2C1A00;
+    --muted:      #6B5B3E;
+    --border:     #E8D9BC;
+    --card-bg:    #FFFFFF;
+    --shadow:     0 4px 24px rgba(26,16,6,.10);
+    --radius:     10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--warm-white); color: var(--text); line-height: 1.6; }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--deep);
+    color: rgba(255,255,255,.75);
+    font-size: .78rem;
+    padding: 7px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    letter-spacing: .03em;
+  }
+  .topbar a { color: var(--gold-light); text-decoration: none; margin-left: 16px; }
+  .topbar a:hover { text-decoration: underline; }
+  .topbar-left { display: flex; align-items: center; gap: 24px; }
+  .topbar-left span { display: flex; align-items: center; gap: 6px; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--warm-white);
+    border-bottom: 2px solid var(--gold);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(200,146,42,.10);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+  .nav-logo {
+    width: 62px; height: 62px; background: var(--gold);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; color: white; font-size: 1.3rem; font-weight: 900;
+    letter-spacing: .05em; flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(200,146,42,.4);
+  }
+  .nav-brand-text h1 { font-family: 'Playfair Display', serif; font-size: 1.18rem; font-weight: 700; color: var(--maroon); line-height: 1.15; }
+  .nav-brand-text p  { font-size: .68rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+  .nav-links li a {
+    display: block; padding: 22px 13px;
+    font-size: .83rem; font-weight: 500; color: var(--text);
+    text-decoration: none; letter-spacing: .02em;
+    border-bottom: 3px solid transparent;
+    transition: color .2s, border-color .2s;
+    white-space: nowrap;
+  }
+  .nav-links li a:hover, .nav-links li a.active { color: var(--gold); border-color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: white !important;
+    border-radius: 6px; padding: 10px 20px !important;
+    border-bottom: none !important; font-weight: 600 !important;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--maroon) !important; color: white !important; }
+  .nav-hamburger { display: none; cursor: pointer; background: none; border: none; padding: 8px; }
+  .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--text); margin: 5px 0; transition: .3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 82vh;
+    background: linear-gradient(135deg, var(--deep) 0%, #3D1E00 60%, var(--maroon) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 40px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600') center/cover;
+    opacity: .08;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,146,42,.18); border: 1px solid var(--gold);
+    color: var(--gold-light); font-size: .72rem; letter-spacing: .15em;
+    text-transform: uppercase; padding: 5px 18px; border-radius: 30px;
+    margin-bottom: 24px; position: relative;
+  }
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.0rem, 4vw, 4.0rem); font-weight: 900;
+    color: #fff; line-height: 1.15; max-width: 820px; position: relative;
+    margin-bottom: 10px;
+  }
+  .hero h2 span { color: var(--gold-light); }
+  .hero-tamil {
+    font-family: 'Noto Sans Tamil', sans-serif; color: var(--gold); font-size: 1.1rem;
+    margin-bottom: 24px; position: relative; opacity: .9;
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,.75);
+    max-width: 600px; margin-bottom: 40px; position: relative;
+  }
+  .hero-stats {
+    display: flex; gap: 48px; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 40px; position: relative;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
+  .hero-stat .lbl { font-size: .73rem; color: rgba(255,255,255,.55); letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+  .hero-stat .divider { width: 1px; height: 50px; background: rgba(200,146,42,.3); align-self: center; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; position: relative; }
+  .btn-primary {
+    background: var(--gold); color: #fff; padding: 14px 32px;
+    border-radius: 8px; text-decoration: none; font-weight: 600; font-size: .9rem;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 4px 16px rgba(200,146,42,.4);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,.45); color: #fff;
+    padding: 14px 32px; border-radius: 8px; text-decoration: none;
+    font-weight: 500; font-size: .9rem; transition: border-color .2s, background .2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(200,146,42,.12); }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-strip {
+    background: var(--gold); padding: 10px 0; overflow: hidden;
+  }
+  .marquee-inner { display: flex; gap: 60px; animation: marquee 25s linear infinite; white-space: nowrap; }
+  .marquee-inner span { font-size: .8rem; color: white; font-weight: 500; letter-spacing: .04em; }
+  .marquee-inner .dot { color: rgba(255,255,255,.5); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 40px; }
+  .section-inner { max-width: 1140px; margin: 0 auto; }
+  .section-label { font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 10px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 700; color: var(--text); line-height: 1.2; }
+  .section-title span { color: var(--gold); }
+  .section-desc { color: var(--muted); max-width: 580px; margin-top: 12px; font-size: .97rem; }
+  .title-line { width: 52px; height: 3px; background: var(--gold); margin: 18px 0 36px; border-radius: 2px; }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-img-wrap {
+    position: relative; border-radius: 14px; overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .about-img-wrap img { width: 100%; height: 420px; object-fit: cover; display: block; }
+  .about-img-badge {
+    position: absolute; bottom: 24px; left: 24px;
+    background: var(--gold); color: white; padding: 12px 20px;
+    border-radius: 8px; font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; line-height: 1.2;
+    box-shadow: 0 4px 16px rgba(0,0,0,.3);
+  }
+  .about-img-badge small { display: block; font-family: 'Inter', sans-serif; font-size: .65rem; font-weight: 400; opacity: .85; letter-spacing: .06em; text-transform: uppercase; }
+  .about-content p { color: var(--muted); margin-bottom: 18px; font-size: .97rem; line-height: 1.8; }
+  .about-content p strong { color: var(--text); }
+  .about-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .pill { background: var(--cream); border: 1px solid var(--border); color: var(--text); padding: 6px 16px; border-radius: 30px; font-size: .79rem; font-weight: 500; }
+
+  /* ── KEY SECTORS ── */
+  .sectors-bg { background: var(--cream); }
+  .sectors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .sector-card {
+    background: white; border-radius: var(--radius); padding: 28px 22px;
+    border: 1px solid var(--border); text-align: center;
+    transition: transform .2s, box-shadow .2s;
+    cursor: default;
+  }
+  .sector-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .sector-icon { font-size: 2.2rem; margin-bottom: 12px; }
+  .sector-card h3 { font-size: .95rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .sector-card p { font-size: .78rem; color: var(--muted); }
+
+  /* ── NEWS ── */
+  .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+  .news-card {
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--border); overflow: hidden;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .news-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .news-card-img { width: 100%; height: 180px; object-fit: cover; }
+  .news-card-body { padding: 20px 22px; }
+  .news-tag { font-size: .67rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .news-card-body h3 { font-size: .97rem; font-weight: 600; color: var(--text); margin: 8px 0; line-height: 1.4; }
+  .news-card-body p { font-size: .82rem; color: var(--muted); line-height: 1.65; }
+  .news-card-foot { padding: 14px 22px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .news-date { font-size: .73rem; color: var(--muted); }
+  .news-link { font-size: .78rem; color: var(--gold); font-weight: 600; text-decoration: none; }
+  .news-link:hover { text-decoration: underline; }
+
+  /* ── LEADERSHIP ── */
+  .leaders-bg { background: var(--cream); }
+  .leaders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 26px; }
+  .leader-card {
+    background: white; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border); text-align: center;
+    transition: box-shadow .2s;
+  }
+  .leader-card:hover { box-shadow: var(--shadow); }
+  .leader-avatar {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--maroon));
+    margin: 28px auto 14px; display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; color: white; font-size: 1.7rem; font-weight: 700;
+  }
+  .leader-card h3 { font-size: .97rem; font-weight: 600; color: var(--text); }
+  .leader-card p { font-size: .77rem; color: var(--gold); font-weight: 500; margin: 4px 0 20px; }
+  .leader-card .leader-assoc { font-size: .73rem; color: var(--muted); padding: 0 16px 20px; }
+
+  /* ── ASSOCIATIONS ── */
+  .assoc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+  .assoc-item {
+    border: 1px solid var(--border); background: white;
+    border-radius: 8px; padding: 14px 16px; font-size: .82rem;
+    color: var(--text); font-weight: 500; text-align: center;
+    transition: background .2s, border-color .2s;
+  }
+  .assoc-item:hover { background: var(--cream); border-color: var(--gold); }
+
+  /* ── STATS BAND ── */
+  .stats-band {
+    background: linear-gradient(135deg, var(--deep) 0%, var(--maroon) 100%);
+    padding: 60px 40px;
+  }
+  .stats-band-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+  .stat-item .num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--gold-light); }
+  .stat-item .lbl { font-size: .78rem; color: rgba(255,255,255,.6); letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; }
+
+  /* ── EVENTS ── */
+  .events-bg { background: var(--cream); }
+  .events-list { display: flex; flex-direction: column; gap: 16px; }
+  .event-row {
+    background: white; border-radius: var(--radius); padding: 20px 28px;
+    border: 1px solid var(--border); display: flex; align-items: center; gap: 24px;
+    transition: box-shadow .2s;
+  }
+  .event-row:hover { box-shadow: var(--shadow); }
+  .event-date {
+    background: var(--gold); color: white; border-radius: 8px;
+    width: 56px; flex-shrink: 0; text-align: center; padding: 8px 0;
+  }
+  .event-date .day { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; line-height: 1; }
+  .event-date .mon { font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
+  .event-info h3 { font-size: .97rem; font-weight: 600; color: var(--text); }
+  .event-info p { font-size: .8rem; color: var(--muted); margin-top: 3px; }
+  .event-tag { margin-left: auto; font-size: .7rem; padding: 4px 12px; border-radius: 30px; font-weight: 600; white-space: nowrap; }
+  .tag-trade   { background: #FEF3C7; color: #92400E; }
+  .tag-meeting { background: #EDE9FE; color: #5B21B6; }
+  .tag-agitation { background: #FEE2E2; color: #991B1B; }
+
+  /* ── GALLERY ── */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 200px 200px; gap: 14px; }
+  .gallery-item { border-radius: var(--radius); overflow: hidden; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item.tall { grid-row: span 2; }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 24px; }
+  .contact-detail { display: flex; gap: 14px; margin-bottom: 20px; }
+  .contact-detail .icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .contact-detail p { font-size: .92rem; color: var(--muted); }
+  .contact-detail p strong { display: block; color: var(--text); font-size: .85rem; margin-bottom: 2px; }
+  .contact-form { background: var(--cream); border-radius: 12px; padding: 36px; }
+  .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 22px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .form-group label { font-size: .78rem; font-weight: 600; color: var(--text); }
+  .form-group input, .form-group textarea, .form-group select {
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 10px 14px; font-size: .88rem; font-family: 'Inter', sans-serif;
+    background: white; color: var(--text); transition: border-color .2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .btn-submit {
+    width: 100%; background: var(--gold); color: white;
+    border: none; border-radius: 8px; padding: 13px;
+    font-size: .93rem; font-weight: 600; cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-submit:hover { background: var(--maroon); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep); color: rgba(255,255,255,.7);
+    padding: 60px 40px 0;
+  }
+  .footer-grid { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 50px; }
+  .footer-brand .nav-logo { margin-bottom: 16px; }
+  .footer-brand p { font-size: .83rem; line-height: 1.7; max-width: 280px; }
+  .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+  .social-btn {
+    width: 36px; height: 36px; background: rgba(255,255,255,.08);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    text-decoration: none; color: rgba(255,255,255,.7); font-size: .85rem;
+    transition: background .2s;
+  }
+  .social-btn:hover { background: var(--gold); color: white; }
+  .footer-col h4 { color: white; font-size: .88rem; font-weight: 600; margin-bottom: 18px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .82rem; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 18px 0; max-width: 1140px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .75rem; color: rgba(255,255,255,.4);
+  }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* ── STICKY WHATSAPP ── */
+  .whatsapp-fab {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    background: #25D366; width: 54px; height: 54px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 1.5rem; color: white;
+    box-shadow: 0 4px 20px rgba(37,211,102,.5);
+    transition: transform .2s;
+  }
+  .whatsapp-fab:hover { transform: scale(1.1); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: block; }
+    section { padding: 60px 20px; }
+    .hero { padding: 80px 24px 50px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .stats-band-inner { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item.tall { grid-row: auto; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .topbar { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>📍 Erode District, Tamil Nadu – 638001</span>
+    <span>📞 +91 424 222 0000</span>
+  </div>
+  <div>
+    <a href="mailto:info@fatiaerode.org">✉ info@fatiaerode.org</a>
+    <a href="#">தமிழ்</a>
+    <a href="#">English</a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">FATIA</div>
+    <div class="nav-brand-text">
+      <h1>FATIA Erode</h1>
+      <p>Federation of All Trade & Industry Associations</p>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#sectors">Sectors</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#leaders">Leadership</a></li>
+    <li><a href="#associations">Associations</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact" class="nav-cta">Join / Contact</a></li>
+  </ul>
+  <button class="nav-hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Apex Body · Erode District · Est. 1990s</div>
+  <h2><span>ஈரோடு மாவட்ட</span><br>அனைத்து வர்த்தக தொழில் சங்கங்களின் கூட்டமைப்பு</h2>
+  <p class="hero-tamil">Uniting Trade & Industry Across Erode District</p>
+  <p class="hero-sub">Representing 75+ member associations, 30,000+ businesses, and 2 lakh+ livelihoods across Erode — Tamil Nadu's textile and turmeric capital.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">75+</div><div class="lbl">Member Associations</div></div>
+    <div class="hero-stat"><div class="num">30K+</div><div class="lbl">Shops & Units</div></div>
+    <div class="hero-stat"><div class="num">2L+</div><div class="lbl">Livelihoods</div></div>
+    <div class="hero-stat"><div class="num">₹4.7B</div><div class="lbl">District GDP</div></div>
+  </div>
+  <div class="hero-btns">
+    <a href="#about" class="btn-primary">Discover FATIA</a>
+    <a href="#contact" class="btn-outline">Join as Member</a>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>🏭 Textile Industry</span><span class="dot">◆</span>
+    <span>🌿 Turmeric Trade</span><span class="dot">◆</span>
+    <span>🧵 Handloom &amp; Knitwear</span><span class="dot">◆</span>
+    <span>🏪 Retail Commerce</span><span class="dot">◆</span>
+    <span>🏗️ Construction Sector</span><span class="dot">◆</span>
+    <span>🚛 Transport &amp; Logistics</span><span class="dot">◆</span>
+    <span>💊 Pharmaceuticals</span><span class="dot">◆</span>
+    <span>🌾 Agriculture</span><span class="dot">◆</span>
+    <span>🏭 Textile Industry</span><span class="dot">◆</span>
+    <span>🌿 Turmeric Trade</span><span class="dot">◆</span>
+    <span>🧵 Handloom &amp; Knitwear</span><span class="dot">◆</span>
+    <span>🏪 Retail Commerce</span><span class="dot">◆</span>
+    <span>🏗️ Construction Sector</span><span class="dot">◆</span>
+    <span>🚛 Transport &amp; Logistics</span><span class="dot">◆</span>
+    <span>💊 Pharmaceuticals</span><span class="dot">◆</span>
+    <span>🌾 Agriculture</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner about-grid">
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=80" alt="Trade meeting in Erode">
+      <div class="about-img-badge">
+        Erode District
+        <small>Textile &amp; Turmeric Capital</small>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-label">About FATIA</div>
+      <h2 class="section-title">The <span>Unified Voice</span> of Erode's Business Community</h2>
+      <div class="title-line"></div>
+      <p>The <strong>Federation of All Trade and Industry Associations of Erode District (FATIA)</strong> is the apex representative body for trade, commerce, and industry in Erode — one of Tamil Nadu's most economically significant districts.</p>
+      <p>As an umbrella federation of over <strong>75 member associations</strong>, FATIA represents the collective interests of textile manufacturers, turmeric traders, retail merchants, transport operators, construction firms, and small-scale industries.</p>
+      <p>FATIA advocates for <strong>fair taxation, business-friendly policies</strong>, and the welfare of the 2 lakh+ professionals who depend on the district's vibrant trade ecosystem. Under the leadership of President <strong>VK Rajamanickam</strong>, FATIA continues to be Erode's strongest voice in government corridors.</p>
+      <div class="about-pills">
+        <span class="pill">Policy Advocacy</span>
+        <span class="pill">GST Issues</span>
+        <span class="pill">Trade Fair Coordination</span>
+        <span class="pill">Member Welfare</span>
+        <span class="pill">Dispute Resolution</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY SECTORS -->
+<section class="sectors-bg" id="sectors">
+  <div class="section-inner">
+    <div class="section-label">Economic Backbone</div>
+    <h2 class="section-title">Key <span>Industry Sectors</span> We Represent</h2>
+    <div class="title-line"></div>
+    <div class="sectors-grid">
+      <div class="sector-card">
+        <div class="sector-icon">🧵</div>
+        <h3>Textiles & Knitwear</h3>
+        <p>150,000+ looms, knitwear units, and processing centres across the Erode belt</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🌿</div>
+        <h3>Turmeric Trade</h3>
+        <p>Second largest turmeric market in India with GI-tagged Erode Turmeric</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🏪</div>
+        <h3>Retail Commerce</h3>
+        <p>30,000+ retail establishments spanning groceries, electronics, and daily goods</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🚛</div>
+        <h3>Transport & Logistics</h3>
+        <p>Fleet operators and transport associations supporting regional trade movement</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🏗️</div>
+        <h3>Construction</h3>
+        <p>Builders, hardware dealers, and civil contractors driving urban development</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🌾</div>
+        <h3>Agriculture & Agri-Trade</h3>
+        <p>Coconut, plantain, silk, and allied agri-commodity traders and processors</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">💊</div>
+        <h3>Pharma & Healthcare</h3>
+        <p>Medical shops, diagnostic centres, and pharma distributors across Erode</p>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🔧</div>
+        <h3>Engineering & MSME</h3>
+        <p>Small manufacturing units, auto parts, and engineering component makers</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stats-band-inner">
+    <div class="stat-item"><div class="num">75+</div><div class="lbl">Member Associations</div></div>
+    <div class="stat-item"><div class="num">30,000+</div><div class="lbl">Businesses Represented</div></div>
+    <div class="stat-item"><div class="num">₹100 Cr</div><div class="lbl">Business Impact per Strike</div></div>
+    <div class="stat-item"><div class="num">2 Lakh+</div><div class="lbl">Livelihoods Supported</div></div>
+  </div>
+</div>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="section-inner">
+    <div class="section-label">Latest Updates</div>
+    <h2 class="section-title">News & <span>Advocacy</span></h2>
+    <div class="title-line"></div>
+    <div class="news-grid">
+      <div class="news-card">
+        <img class="news-card-img" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80" alt="GST protest">
+        <div class="news-card-body">
+          <span class="news-tag">Advocacy · GST</span>
+          <h3>30,000 Shops Shut in Erode Over 18% GST on Commercial Rent</h3>
+          <p>FATIA President VK Rajamanickam led a statewide trade shutdown demanding rollback of 18% GST on commercial property rentals, causing ₹100 crore loss in business activity.</p>
+        </div>
+        <div class="news-card-foot">
+          <span class="news-date">November 25, 2025</span>
+          <a href="#" class="news-link">Read More →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <img class="news-card-img" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80" alt="Textile industry">
+        <div class="news-card-body">
+          <span class="news-tag">Industry · Textiles</span>
+          <h3>Erode Textile Belt Sees Growth; FATIA Calls for Power Tariff Revision</h3>
+          <p>With 150,000+ looms operating across the district, FATIA urges the State Government to address high power tariffs threatening the competitiveness of small weavers and powerloom units.</p>
+        </div>
+        <div class="news-card-foot">
+          <span class="news-date">October 2025</span>
+          <a href="#" class="news-link">Read More →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <img class="news-card-img" src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&q=80" alt="Trade meeting">
+        <div class="news-card-body">
+          <span class="news-tag">Policy · Property Tax</span>
+          <h3>FATIA Demands Rollback of Hiked Property Tax for Commercial Establishments</h3>
+          <p>The federation has formally petitioned state authorities to reconsider the steep hike in property tax that is placing undue burden on small and medium traders across Erode district.</p>
+        </div>
+        <div class="news-card-foot">
+          <span class="news-date">September 2025</span>
+          <a href="#" class="news-link">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="leaders-bg" id="leaders">
+  <div class="section-inner">
+    <div class="section-label">Our Leadership</div>
+    <h2 class="section-title">Office <span>Bearers</span></h2>
+    <div class="title-line"></div>
+    <div class="leaders-grid">
+      <div class="leader-card">
+        <div class="leader-avatar">VR</div>
+        <h3>VK Rajamanickam</h3>
+        <p>President, FATIA</p>
+        <div class="leader-assoc">Apex body representative and lead voice for 75+ associations in Erode District</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">SK</div>
+        <h3>Secretary</h3>
+        <p>General Secretary</p>
+        <div class="leader-assoc">Coordinates between member associations and governs day-to-day activities</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">TR</div>
+        <h3>Treasurer</h3>
+        <p>Chief Treasurer</p>
+        <div class="leader-assoc">Manages financial affairs and membership dues of the federation</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">VP</div>
+        <h3>Vice Presidents</h3>
+        <p>Vice Presidents (3)</p>
+        <div class="leader-assoc">Represent key sectors — Textiles, Trade, and Agriculture — at the federation level</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">EC</div>
+        <h3>Executive Committee</h3>
+        <p>Executive Members</p>
+        <div class="leader-assoc">Elected representatives from member associations who form the governing executive</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBER ASSOCIATIONS -->
+<section id="associations">
+  <div class="section-inner">
+    <div class="section-label">Our Members</div>
+    <h2 class="section-title">75+ Member <span>Associations</span></h2>
+    <div class="title-line"></div>
+    <p style="color:var(--muted); margin-bottom: 30px; font-size:.95rem;">FATIA unites associations representing every trade and industry vertical in Erode District.</p>
+    <div class="assoc-grid">
+      <div class="assoc-item">🧵 Erode Textile Merchants Assoc.</div>
+      <div class="assoc-item">🌿 Erode Turmeric Traders Assoc.</div>
+      <div class="assoc-item">🏪 Erode Retail Merchants Assoc.</div>
+      <div class="assoc-item">🚛 Lorry Owners Assoc.</div>
+      <div class="assoc-item">🏗️ Builders & Contractors Assoc.</div>
+      <div class="assoc-item">💊 Medical Shops Assoc.</div>
+      <div class="assoc-item">🔧 Hardware Dealers Assoc.</div>
+      <div class="assoc-item">🌾 Agri-Commodity Traders</div>
+      <div class="assoc-item">👗 Readymade Garments Assoc.</div>
+      <div class="assoc-item">🏨 Hotel & Restaurant Assoc.</div>
+      <div class="assoc-item">⚙️ Engineering Industries Assoc.</div>
+      <div class="assoc-item">🏦 Financial Services Assoc.</div>
+      <div class="assoc-item">📦 Wholesale Dealers Assoc.</div>
+      <div class="assoc-item">🚗 Auto Spare Parts Assoc.</div>
+      <div class="assoc-item">🖨️ Printing Press Assoc.</div>
+      <div class="assoc-item">➕ 60+ More Associations</div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events-bg" id="events">
+  <div class="section-inner">
+    <div class="section-label">Calendar</div>
+    <h2 class="section-title">Upcoming <span>Events</span></h2>
+    <div class="title-line"></div>
+    <div class="events-list">
+      <div class="event-row">
+        <div class="event-date"><div class="day">18</div><div class="mon">Jul</div></div>
+        <div class="event-info">
+          <h3>FATIA General Body Meeting — Q3 2026</h3>
+          <p>📍 Town Hall, Erode &nbsp;|&nbsp; 🕙 10:00 AM – 1:00 PM</p>
+        </div>
+        <span class="event-tag tag-meeting">Meeting</span>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="day">05</div><div class="mon">Aug</div></div>
+        <div class="event-info">
+          <h3>Erode District Trade & Industry Fair 2026</h3>
+          <p>📍 VOC Ground, Erode &nbsp;|&nbsp; 3-day Exhibition &amp; B2B Networking</p>
+        </div>
+        <span class="event-tag tag-trade">Trade Fair</span>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="day">22</div><div class="mon">Aug</div></div>
+        <div class="event-info">
+          <h3>GST Reform Petition — Stakeholder Consultation</h3>
+          <p>📍 District Collectorate, Erode &nbsp;|&nbsp; Meeting with Revenue Officials</p>
+        </div>
+        <span class="event-tag tag-agitation">Advocacy</span>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="day">10</div><div class="mon">Sep</div></div>
+        <div class="event-info">
+          <h3>Textile & Turmeric Export Summit</h3>
+          <p>📍 Texvalley, Erode &nbsp;|&nbsp; International Buyer-Seller Connect</p>
+        </div>
+        <span class="event-tag tag-trade">Summit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-label">Photo Gallery</div>
+    <h2 class="section-title">Erode — The <span>Trade Capital</span></h2>
+    <div class="title-line"></div>
+    <div class="gallery-grid">
+      <div class="gallery-item tall">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Erode Textiles">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80" alt="Turmeric market">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&q=80" alt="Trade fair">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="Business meeting">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" alt="Industry">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--cream);">
+  <div class="section-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Contact & <span>Membership</span></h2>
+    <div class="title-line"></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>FATIA Erode – Office</h3>
+        <div class="contact-detail">
+          <span class="icon">📍</span>
+          <p><strong>Address</strong>Erode District, Tamil Nadu – 638001<br>Near District Collectorate, Erode</p>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">📞</span>
+          <p><strong>Phone</strong>+91 424 222 0000<br>+91 94XXX XXXXX (President Office)</p>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">✉️</span>
+          <p><strong>Email</strong>info@fatiaerode.org<br>president@fatiaerode.org</p>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">🕙</span>
+          <p><strong>Office Hours</strong>Monday – Saturday, 10:00 AM – 5:00 PM</p>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">🗓️</span>
+          <p><strong>General Body Meetings</strong>Quarterly — at Town Hall, Erode</p>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send a Message / Enquire for Membership</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Full Name">
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="name@business.com">
+        </div>
+        <div class="form-group">
+          <label>Association / Business Name</label>
+          <input type="text" placeholder="Your Trade / Industry">
+        </div>
+        <div class="form-group">
+          <label>Purpose</label>
+          <select>
+            <option>Membership Enquiry</option>
+            <option>General Query</option>
+            <option>Trade Fair Participation</option>
+            <option>GST / Policy Complaint</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Write your message here..."></textarea>
+        </div>
+        <button class="btn-submit">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="width:54px;height:54px;font-size:1.1rem;">FATIA</div>
+      <p style="margin-top:14px;">Federation of All Trade and Industry Associations of Erode District — the apex body representing 75+ associations and 30,000+ businesses across Tamil Nadu's textile and turmeric capital.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">𝕏</a>
+        <a href="#" class="social-btn">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About FATIA</a></li>
+        <li><a href="#sectors">Key Sectors</a></li>
+        <li><a href="#news">News & Updates</a></li>
+        <li><a href="#leaders">Leadership</a></li>
+        <li><a href="#associations">Member Associations</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">GST Help Desk</a></li>
+        <li><a href="#">Trade Circulars</a></li>
+        <li><a href="#">Member Directory</a></li>
+        <li><a href="#">Bylaws & Rules</a></li>
+        <li><a href="#">Annual Reports</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+914242220000">📞 +91 424 222 0000</a></li>
+        <li><a href="mailto:info@fatiaerode.org">✉ info@fatiaerode.org</a></li>
+        <li><a href="#">📍 Erode – 638001</a></li>
+        <li><a href="#">🕙 Mon–Sat 10AM–5PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 FATIA Erode District. All rights reserved.</span>
+    <span>Design with ❤️ for Erode's Trade Community</span>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/914242220000" class="whatsapp-fab" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+  // Hamburger menu
+  const ham = document.querySelector('.nav-hamburger');
+  const links = document.querySelector('.nav-links');
+  ham.addEventListener('click', () => {
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '82px';
+    links.style.left = '0'; links.style.right = '0';
+    links.style.background = '#fff';
+    links.style.padding = '16px 20px';
+    links.style.boxShadow = '0 8px 24px rgba(0,0,0,.12)';
+    links.style.zIndex = '200';
+  });
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { threshold: .3 });
+  sections.forEach(s => observer.observe(s));
+
+  // Animated counters
+  function animateCount(el, target, suffix='') {
+    let cur = 0; const step = target / 60;
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.floor(cur).toLocaleString('en-IN') + suffix;
+      if (cur >= target) clearInterval(t);
+    }, 25);
+  }
+  const io = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      document.querySelectorAll('.stat-item .num').forEach(el => {
+        const t = el.dataset.target;
+        if (t) animateCount(el, +t, el.dataset.suffix || '');
+      });
+      io.disconnect();
+    }
+  }, {threshold:.5});
+  const band = document.querySelector('.stats-band');
+  if (band) io.observe(band);
+</script>
+</body>
+</html>
